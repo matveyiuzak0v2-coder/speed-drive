@@ -7,12 +7,11 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Arial Black',Arial,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 1s,opacity .6s;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .8s,opacity .5s;cursor:pointer}
 #intro.nobg{background:transparent}
-.dexi{font-size:clamp(44px,11vw,105px);font-weight:900;color:#ff1e27;text-shadow:0 0 28px rgba(255,30,39,.95),0 4px 16px #000;animation:zm 8s ease forwards}
-.hint{position:absolute;bottom:24px;color:rgba(255,255,255,.65);font-family:Arial,sans-serif;font-size:13px}
-@keyframes zm{0%{transform:scale(.8);opacity:0}15%{transform:scale(1);opacity:1}85%{transform:scale(1.08);opacity:1}100%{transform:scale(1.15);opacity:0}}
-#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,.28);backdrop-filter:blur(2px);opacity:0;transition:opacity .6s}
+.dexi{font-size:clamp(44px,11vw,105px);font-weight:900;color:#ff1e27;text-shadow:0 0 28px rgba(255,30,39,.95),0 4px 16px #000}
+.hint{position:absolute;bottom:24px;color:rgba(255,255,255,.7);font-family:Arial,sans-serif;font-size:14px}
+#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,.28)}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:.95}
@@ -44,24 +43,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 </head>
 <body>
 <canvas id="world"></canvas>
-<div id="intro"><div class="dexi">Dexi Games</div><div class="hint" id="hint">Нажми в любое место, чтобы пропустить ⏭️</div></div>
+<div id="intro" onclick="skipIntro()"><div class="dexi">Dexi Games</div><div class="hint" id="hint">Нажми в любое место, чтобы пропустить ⏭️</div></div>
 <div id="menu">
   <div class="top"><div class="logo"><div>🛞 Speed</div><div>🏁 Drive</div></div><div class="ver">V1.0</div></div>
   <div class="btns">
-    <button class="mbtn" id="btnNew">Начать новую игру</button>
-    <button class="mbtn off" id="btnCont">Продолжить</button>
-    <button class="mbtn" id="btnSet">Настройки 🎚️</button>
+    <button class="mbtn" onclick="startGame()">Начать новую игру</button>
+    <button class="mbtn off" id="btnCont" onclick="startGame()">Продолжить</button>
+    <button class="mbtn" onclick="openSet()">Настройки 🎚️</button>
   </div>
   <div class="note">Игра новая могут не работать некоторые вещи<br>Подождите обновления<br>В них все исправят</div>
 </div>
 <div id="setModal"><div class="card"><h2>Настройки</h2>
   <div class="row"><span>Машина:</span><select id="carColor"><option value="0">Lamborghini (Жёлтая)</option><option value="1">Tesla (Серая)</option><option value="2">Kia Sportage 3</option><option value="3">Bugatti (Синяя)</option><option value="4">Lada (Белая)</option></select></div>
-  <div class="row"><span>Музыка:</span><button id="musicBtn">Вкл 🔊</button></div>
-  <button class="cbtn" id="closeSet">Готово</button>
+  <div class="row"><span>Музыка:</span><button id="musicBtn" onclick="toggleMus()">Вкл 🔊</button></div>
+  <button class="cbtn" onclick="closeSet()">Готово</button>
 </div></div>
 <div id="hud">
   <div id="mmap"><canvas id="mcv" width="140" height="125"></canvas></div>
-  <div id="spd">0 км/ч</div><button id="pbtn">||</button>
+  <div id="spd">0 км/ч</div><button id="pbtn" onclick="backMenu()">||</button>
   <div class="leftc"><div class="bctrl" id="bL">&lt;</div><div class="bctrl" id="bR">&gt;</div></div>
   <div class="rightc"><div class="bctrl" id="bnitro">Нитро 🔥</div><div class="pedals"><div class="bctrl" id="bG">^</div><div class="bctrl" id="bB">v</div></div></div>
 </div>
@@ -95,49 +94,23 @@ function startMenuMus() {
   }, 280);
 }
 function stopMenuMus() { if (mTimer) { clearInterval(mTimer); mTimer = null; } }
-$('musicBtn').onclick = () => { musOn = !musOn; $('musicBtn').textContent = musOn ? 'Вкл 🔊' : 'Выкл 🔇'; if (!musOn) stopMenuMus(); else if (stage === 'MENU') startMenuMus(); };
+function toggleMus() { musOn = !musOn; $('musicBtn').textContent = musOn ? 'Вкл 🔊' : 'Выкл 🔇'; if (!musOn) stopMenuMus(); else if (stage === 'MENU') startMenuMus(); }
 
-// Мгновенный пропуск заставки по нажатию в любое время
-function skipIntroNow() {
+function skipIntro() {
   if (skipped) return;
-  skipped = true;
-  clearTimeout(t1); clearTimeout(t2);
-  getAud();
-  $('intro').style.opacity = '0';
-  $('intro').style.pointerEvents = 'none';
-  $('menu').style.display = 'flex';
-  requestAnimationFrame(() => $('menu').style.opacity = '1');
-  stage = 'MENU';
-  startMenuMus();
-  setTimeout(() => $('intro').style.display = 'none', 550);
+  skipped = true; clearTimeout(t1); clearTimeout(t2);
+  getAud(); $('intro').style.display = 'none'; $('menu').style.display = 'flex';
+  stage = 'MENU'; startMenuMus();
 }
+const t1 = setTimeout(() => { if (!skipped) { $('intro').classList.add('nobg'); $('hint').style.display = 'none'; $('menu').style.display = 'flex'; stage = 'MENU'; startMenuMus(); } }, 3000);
+const t2 = setTimeout(() => { if (!skipped) skipIntro(); }, 7000);
+window.addEventListener('keydown', () => { if (!skipped) skipIntro(); });
+window.addEventListener('touchstart', () => { if (!skipped) skipIntro(); }, {passive:true});
 
-const t1 = setTimeout(() => {
-  if (skipped) return;
-  $('intro').classList.add('nobg');
-  $('hint').style.display = 'none';
-  $('menu').style.display = 'flex';
-  requestAnimationFrame(() => $('menu').style.opacity = '1');
-  stage = 'MENU';
-  startMenuMus();
-}, 3000);
-
-const t2 = setTimeout(() => {
-  if (skipped) return;
-  skipped = true;
-  $('intro').style.opacity = '0';
-  $('intro').style.pointerEvents = 'none';
-  setTimeout(() => $('intro').style.display = 'none', 700);
-}, 7000);
-
-$('intro').addEventListener('pointerdown', skipIntroNow);
-window.addEventListener('keydown', e => { if (!skipped) skipIntroNow(); });
-
-$('btnSet').onclick = () => $('setModal').style.display = 'flex';
-$('closeSet').onclick = () => $('setModal').style.display = 'none';
+function openSet() { $('setModal').style.display = 'flex'; }
+function closeSet() { $('setModal').style.display = 'none'; }
 function startGame() { stopMenuMus(); stage = 'PLAY'; $('intro').style.display = 'none'; $('btnCont').classList.remove('off'); $('menu').style.display = 'none'; $('hud').style.display = 'block'; playing = true; }
-$('btnNew').onclick = startGame; $('btnCont').onclick = startGame;
-$('pbtn').onclick = () => { playing = false; stage = 'MENU'; $('hud').style.display = 'none'; $('menu').style.display = 'flex'; startMenuMus(); };
+function backMenu() { playing = false; stage = 'MENU'; $('hud').style.display = 'none'; $('menu').style.display = 'flex'; startMenuMus(); }
 
 const keys = {l:false,r:false,g:false,b:false,n:false}, bMap = {l:'bL',r:'bR',g:'bG',b:'bB',n:'bnitro'};
 function setK(k, s) { keys[k] = s; const el = $(bMap.valueOf()[k]); if (el) s ? el.classList.add('on') : el.classList.remove('on'); }
@@ -151,3 +124,9 @@ function hKey(e, s) {
   if (c==='KeyS'||c==='ArrowDown'||k==='s'||k==='ы') setK('b',s);
   if (c==='ShiftLeft'||c==='ShiftRight'||c==='Space') setK('n',s);
 }
+window.addEventListener('keydown', e => hKey(e, true)); window.addEventListener('keyup', e => hKey(e, false));
+
+let yawOff = 0, pitchOff = 0.34, drag = false, lx = 0, ly = 0;
+const cv = $('world');
+cv.addEventListener('touchstart', e => { if (e.touches.length===1) { drag=true; lx=e.touches.item(0).clientX; ly=e.touches.item(0).clientY; } }, {passive:true});
+cv.addEventListener('touchmove', e => { if (!drag||e.touches.length!==1) return; const t=e.touches.item(0); yawOff -= (t.clientX-lx)*0.007; pitchOff = Math.max(0.12,Math.min(1.15,pitchOff+(t.clientY-ly)*0.005)); lx=t.clientX; ly=t.clientY; }, {passive:true});
