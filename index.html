@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Speed Drive V1.0 — Dexi Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:'Arial Black',Arial,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+
+/* 1. ЗАСТАВКА Dexi Games (5 СЕКУНД) */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.8s}
+.dexi{font-size:clamp(44px,11vw,100px);font-weight:900;background:linear-gradient(90deg,#ff2a5f,#ff9900,#a855f7,#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:zoom 5s ease forwards}
+@keyframes zoom{0%{transform:scale(0.8);opacity:0}20%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:1}}
+
+/* 2. ГЛАВНОЕ МЕНЮ (ПО 1-МУ ФОТО) */
+#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:linear-gradient(125deg,#d7e8ff 0%,#d7e8ff 34%,#82b8f8 34.3%,#82b8f8 58%,#3584e4 58.3%,#3584e4 76%,#1864c9 76.3%,#1864c9 100%)}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,0.25)}
+.logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:0.95}
+.ver{font-size:clamp(22px,3vw,30px);color:#16181d}
+.btns{display:flex;justify-content:center;gap:clamp(14px,3.5vw,40px);flex-wrap:wrap;margin:auto 0}
+.mbtn{background:#00b4ff;color:#111;border:none;padding:16px 26px;font-size:clamp(16px,2.2vw,22px);font-weight:900;cursor:pointer;min-width:200px;box-shadow:0 6px 0 #0077b6}
+.mbtn:active{transform:translateY(4px)}
+.mbtn.off{background:#87cedc;color:#293840;box-shadow:0 4px 0 #5e9aa6}
+.note{text-align:center;color:#161c24;font-family:Arial,sans-serif;font-weight:800;font-size:clamp(13px,1.8vw,18px)}
+
+/* ОКНО НАСТРОЕК */
+#setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,0.85);display:none;align-items:center;justify-content:center;padding:20px}
+.card{background:#0f2544;border:3px solid #00c4ff;border-radius:16px;padding:24px;width:100%;max-width:400px;color:#fff;text-align:center}
+.card h2{color:#00c4ff;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:Arial,sans-serif}
+.row select,.cbtn{background:#00b4ff;color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:900;cursor:pointer}
+.cbtn{width:100%;font-size:18px;margin-top:8px}
+
+/* 3. ИГРОВОЙ ЭКРАН И КНОПКИ (ПО 2-МУ ФОТО) */
+#game{position:fixed;inset:0;z-index:50;display:none;background:#4da6ff}
+canvas{display:block;width:100%;height:100%}
+#mmap{position:absolute;top:16px;left:16px;width:140px;height:125px;border-radius:24px;border:4px solid #1e232a;background:#9aa2ab;overflow:hidden}
+#pbtn{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:16px;background:rgba(28,10,12,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.leftc{position:absolute;bottom:22px;left:22px;display:flex;gap:14px}
+.rightc{position:absolute;bottom:22px;right:22px;display:flex;align-items:flex-end;gap:14px}
+.pedals{display:flex;flex-direction:column;gap:12px}
+.bctrl{width:74px;height:74px;border-radius:20px;background:rgba(38,12,14,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bctrl:active{background:#00b4ff;transform:scale(0.92)}
+#bnitro{width:auto;height:54px;padding:0 18px;font-size:17px;font-family:Arial,sans-serif;margin-bottom:78px}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="dexi">Dexi Games</div>
+</div>
+
+<div id="menu">
+  <div class="top">
+    <div class="logo">
+      <div>🛞 Speed</div>
+      <div>🏁 Drive</div>
+    </div>
+    <div class="ver">V1.0</div>
+  </div>
+  <div class="btns">
+    <button class="mbtn" onclick="startGame()">Начать новую игру</button>
+    <button class="mbtn off" id="btnCont" onclick="startGame()">Продолжить</button>
+    <button class="mbtn" onclick="openSet()">Настройки 🎚️</button>
+  </div>
+  <div class="note">Игра новая могут не работать некоторые вещи<br>Подождите обновления<br>В них все исправят</div>
+</div>
+
+<div id="setModal">
+  <div class="card">
+    <h2>Настройки</h2>
+    <div class="row">
+      <span>Машина:</span>
+      <select id="carColor">
+        <option value="#ffc300">Lamborghini (Жёлтая)</option>
+        <option value="#7d8597">Tesla (Серая)</option>
+        <option value="#6f4e37">Kia Sportage 3</option>
+        <option value="#0077b6">Bugatti (Синяя)</option>
+        <option value="#ffffff">Lada (Белая)</option>
+      </select>
+    </div>
+    <button class="cbtn" onclick="closeSet()">Готово</button>
+  </div>
+</div>
+
+<div id="game">
+  <canvas id="cv"></canvas>
+  <div id="mmap"></div>
+  <button id="pbtn" onclick="backToMenu()">||</button>
+  <div class="leftc">
+    <div class="bctrl" id="bL">&lt;</div>
+    <div class="bctrl" id="bR">&gt;</div>
+  </div>
+  <div class="rightc">
+    <div class="bctrl" id="bnitro">Нитро 🔥</div>
+    <div class="pedals">
+      <div class="bctrl" id="bG">^</div>
+      <div class="bctrl" id="bB">v</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 1. Через 5 секунд плавно убираем заставку Dexi Games и открываем меню
+setTimeout(function() {
+  var intro = document.getElementById('intro');
+  var menu = document.getElementById('menu');
+  intro.style.opacity = '0';
+  setTimeout(function() {
+    intro.style.display = 'none';
+    menu.style.display = 'flex';
+  }, 800);
+}, 5000);
+
+function openSet() {
+  document.getElementById('setModal').style.display = 'flex';
+}
+function closeSet() {
+  document.getElementById('setModal').style.display = 'none';
+}
+function backToMenu() {
+  running = false;
+  document.getElementById('game').style.display = 'none';
+  document.getElementById('menu').style.display = 'flex';
+}
+
+// 2. Простая 3D-дорога при нажатии "Начать новую игру"
+var running = false;
+var carX = 0, speed = 0, roadOffset = 0;
+var keys = { l: false, r: false, g: false, b: false, n: false };
+
+function bind(id, k) {
+  var el = document.getElementById(id);
+  el.ontouchstart = el.onmousedown = function(e) { e.preventDefault(); keys[k] = true; };
+  el.ontouchend = el.onmouseup = el.onmouseleave = function(e) { e.preventDefault(); keys[k] = false; };
+}
+bind('bL', 'l');
+bind('bR', 'r');
+bind('bG', 'g');
+bind('bB', 'b');
+bind('bnitro', 'n');
+
+function startGame() {
+  document.getElementById('btnCont').classList.remove('off');
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+  running = true;
+  loop();
+}
+
+function loop() {
+  if (!running) return;
+  requestAnimationFrame(loop);
+
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  cv.width = window.innerWidth;
+  cv.height = window.innerHeight;
+  var W = cv.width, H = cv.height;
+
+  var maxSpd = keys.n ? 24 : 14;
+  if (keys.g) speed += 0.4;
+  else if (keys.b) speed -= 0.5;
+  else speed *= 0.95;
+  if (speed > maxSpd) speed = maxSpd;
+  if (speed < -6) speed = -6;
+
+  if (Math.abs(speed) > 0.3) {
+    if (keys.l) carX -= 6;
+    if (keys.r) carX += 6;
+  }
+  if (carX < -160) carX = -160;
+  if (carX > 160) carX = 160;
+  roadOffset = (roadOffset + speed) % 80;
+
+  // Небо и земля
+  ctx.fillStyle = '#5eb5ff';
+  ctx.fillRect(0, 0, W, H * 0.45);
+  ctx.fillStyle = '#3b8c47';
+  ctx.fillRect(0, H * 0.45, W, H * 0.55);
+
+  // 3D-перспектива дороги
+  ctx.fillStyle = '#2d3138';
+  ctx.beginPath();
+  ctx.moveTo(W * 0.44, H * 0.45);
+  ctx.lineTo(W * 0.56, H * 0.45);
+  ctx.lineTo(W * 0.85, H);
+  ctx.lineTo(W * 0.15, H);
+  ctx.closePath();
+  ctx.fill();
+
+  // Разметка и высотки по бокам
+  ctx.fillStyle = '#ffbe0b';
+  for (var i = 0; i < 8; i++) {
+    var p = (i * 80 + roadOffset) / 640;
+    if (p < 0) p += 1;
+    var y = H * 0.45 + Math.pow(p, 1.8) * (H * 0.55);
+    var size = 4 + p * 26;
+    ctx.fillRect(W * 0.5 - size * 0.15, y, size * 0.3, size);
+
+    // Высотки слева и справа
+    var bw = 20 + p * 90;
+    var bh = 40 + p * 180;
+    ctx.fillStyle = '#3d5a80';
+    ctx.fillRect(W * 0.42 - p * (W * 0.38) - bw, y - bh, bw, bh);
+    ctx.fillRect(W * 0.58 + p * (W * 0.38), y - bh, bw, bh);
+    ctx.fillStyle = '#ffbe0b';
+  }
+
+  // Машина игрока
+  var cx = W * 0.5 + carX;
+  var cy = H * 0.78;
+  var col = document.getElementById('carColor').value;
+  ctx.fillStyle = col;
+  ctx.fillRect(cx - 48, cy, 96, 38);
+  ctx.fillStyle = '#111822';
+  ctx.fillRect(cx - 36, cy - 22, 72, 24);
+  ctx.fillStyle = '#ff1e27';
+  ctx.fillRect(cx - 42, cy + 8, 18, 8);
+  ctx.fillRect(cx + 24, cy + 8, 18, 8);
+  if (keys.n && keys.g) {
+    ctx.fillStyle = '#00e5ff';
+    ctx.beginPath();
+    ctx.arc(cx - 25, cy + 32, 10, 0, Math.PI * 2);
+    ctx.arc(cx + 25, cy + 32, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+</script>
+</body>
+</html>
