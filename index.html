@@ -7,58 +7,45 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Arial Black',Arial,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
-
-/* 1. ЗАСТАВКА Dexi Games (5 СЕКУНД) */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .8s}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s}
 .dexi{font-size:clamp(44px,11vw,100px);font-weight:900;background:linear-gradient(90deg,#ff2a5f,#ff9900,#a855f7,#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:zoom 5s ease forwards}
-@keyframes zoom{0%{transform:scale(.8);opacity:0}20%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:1}}
-
-/* 2. ГЛАВНОЕ МЕНЮ */
-#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,.32);backdrop-filter:blur(2px)}
+.snd-hint{position:absolute;bottom:24px;color:rgba(255,255,255,0.55);font-family:Arial,sans-serif;font-size:13px}
+@keyframes zoom{0%{transform:scale(0.8);opacity:0}20%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:1}}
+#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,0.28);backdrop-filter:blur(2px)}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:.95}
+.logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:0.95}
 .ver{font-size:clamp(22px,3vw,30px);color:#fff;text-shadow:2px 2px 6px #000}
 .btns{display:flex;justify-content:center;gap:clamp(14px,3.5vw,40px);flex-wrap:wrap;margin:auto 0}
 .mbtn{background:#00b4ff;color:#111;border:none;padding:16px 26px;font-size:clamp(16px,2.2vw,22px);font-weight:900;cursor:pointer;min-width:200px;box-shadow:0 6px 0 #0077b6}
 .mbtn:active{transform:translateY(4px)}
 .mbtn.off{background:#87cedc;color:#293840;box-shadow:0 4px 0 #5e9aa6}
 .note{text-align:center;color:#fff;text-shadow:0 2px 6px #000;font-family:Arial,sans-serif;font-weight:800;font-size:clamp(13px,1.8vw,18px)}
-
-/* ОКНО НАСТРОЕК */
-#setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,.85);display:none;align-items:center;justify-content:center;padding:20px}
+#setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,0.85);display:none;align-items:center;justify-content:center;padding:20px}
 .card{background:#0f2544;border:3px solid #00c4ff;border-radius:16px;padding:24px;width:100%;max-width:400px;color:#fff;text-align:center}
 .card h2{color:#00c4ff;margin-bottom:16px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:Arial,sans-serif}
-.row select,.cbtn{background:#00b4ff;color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:900;cursor:pointer}
+.row select,.row button,.cbtn{background:#00b4ff;color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:900;cursor:pointer}
 .cbtn{width:100%;font-size:18px;margin-top:8px}
-
-/* 3. ИГРОВОЙ HUD */
 #hud{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
 #mmap{position:absolute;top:16px;left:16px;width:140px;height:125px;border-radius:24px;border:4px solid #1e232a;background:#9aa2ab;overflow:hidden;pointer-events:auto}
-#spd{position:absolute;top:148px;left:22px;background:rgba(15,18,24,.8);color:#fff;padding:4px 10px;border-radius:8px;font-family:Arial,sans-serif;font-size:12px;font-weight:800}
-#pbtn{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:16px;background:rgba(28,10,12,.85);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:20px;font-weight:900;pointer-events:auto;cursor:pointer}
+#spd{position:absolute;top:148px;left:22px;background:rgba(15,18,24,0.8);color:#fff;padding:4px 10px;border-radius:8px;font-family:Arial,sans-serif;font-size:12px;font-weight:800}
+#pbtn{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:16px;background:rgba(28,10,12,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:20px;font-weight:900;pointer-events:auto;cursor:pointer}
 .leftc{position:absolute;bottom:22px;left:22px;display:flex;gap:14px;pointer-events:auto}
 .rightc{position:absolute;bottom:22px;right:22px;display:flex;align-items:flex-end;gap:14px;pointer-events:auto}
 .pedals{display:flex;flex-direction:column;gap:12px}
-.bctrl{width:74px;height:74px;border-radius:20px;background:rgba(38,12,14,.85);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.bctrl.on{background:#00b4ff;transform:scale(.92)}
+.bctrl{width:74px;height:74px;border-radius:20px;background:rgba(38,12,14,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bctrl.on{background:#00b4ff;transform:scale(0.92)}
 #bnitro{width:auto;height:54px;padding:0 18px;font-size:17px;font-family:Arial,sans-serif;margin-bottom:78px}
 #bnitro.on{background:linear-gradient(135deg,#ff5500,#ffaa00)}
 #world{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none}
 </style>
 </head>
 <body>
-
 <canvas id="world"></canvas>
-
-<div id="intro"><div class="dexi">Dexi Games</div></div>
-
+<div id="intro"><div class="dexi">Dexi Games</div><div class="snd-hint">Нажми на экран для звука 🔊</div></div>
 <div id="menu">
-  <div class="top">
-    <div class="logo"><div>🛞 Speed</div><div>🏁 Drive</div></div>
-    <div class="ver">V1.0</div>
-  </div>
+  <div class="top"><div class="logo"><div>🛞 Speed</div><div>🏁 Drive</div></div><div class="ver">V1.0</div></div>
   <div class="btns">
     <button class="mbtn" onclick="startGame()">Начать новую игру</button>
     <button class="mbtn off" id="btnCont" onclick="startGame()">Продолжить</button>
@@ -66,49 +53,101 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
   </div>
   <div class="note">Игра новая могут не работать некоторые вещи<br>Подождите обновления<br>В них все исправят</div>
 </div>
-
 <div id="setModal">
   <div class="card">
     <h2>Настройки</h2>
-    <div class="row">
-      <span>Машина:</span>
-      <select id="carColor" onchange="updateCarColor()">
-        <option value="#ffc300">Lamborghini (Жёлтая)</option>
-        <option value="#7d8597">Tesla (Серая)</option>
-        <option value="#6f4e37">Kia Sportage 3</option>
-        <option value="#0077b6">Bugatti (Синяя)</option>
-        <option value="#ffffff">Lada (Белая)</option>
-      </select>
-    </div>
+    <div class="row"><span>Машина:</span><select id="carColor"><option value="0">Lamborghini (Жёлтая)</option><option value="1">Tesla (Серая)</option><option value="2">Kia Sportage 3</option><option value="3">Bugatti (Синяя)</option><option value="4">Lada (Белая)</option></select></div>
+    <div class="row"><span>Музыка:</span><button id="musicBtn" onclick="toggleMusic()">Вкл 🔊</button></div>
     <button class="cbtn" onclick="closeSet()">Готово</button>
   </div>
 </div>
-
 <div id="hud">
   <div id="mmap"><canvas id="mcv" width="140" height="125"></canvas></div>
   <div id="spd">0 км/ч</div>
   <button id="pbtn" onclick="backToMenu()">||</button>
-  <div class="leftc">
-    <div class="bctrl" id="bL">&lt;</div>
-    <div class="bctrl" id="bR">&gt;</div>
-  </div>
-  <div class="rightc">
-    <div class="bctrl" id="bnitro">Нитро 🔥</div>
-    <div class="pedals">
-      <div class="bctrl" id="bG">^</div>
-      <div class="bctrl" id="bB">v</div>
-    </div>
-  </div>
+  <div class="leftc"><div class="bctrl" id="bL">&lt;</div><div class="bctrl" id="bR">&gt;</div></div>
+  <div class="rightc"><div class="bctrl" id="bnitro">Нитро 🔥</div><div class="pedals"><div class="bctrl" id="bG">^</div><div class="bctrl" id="bB">v</div></div></div>
 </div>
-
 <script>
-// 1. Заставка Dexi Games 5 секунд -> Меню
+var actx = null, musicEnabled = true, introPlayed = false, menuTimer = null, stage = 'INTRO';
+
+function getAudio() {
+  if (!musicEnabled) return null;
+  if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+  if (actx && actx.state === 'suspended') actx.resume();
+  return actx;
+}
+
+function playIntroMusic() {
+  if (introPlayed || !getAudio()) return;
+  introPlayed = true;
+  var now = actx.currentTime;
+  var bass = actx.createOscillator(), bg = actx.createGain();
+  bass.type = 'sawtooth'; bass.frequency.setValueAtTime(65.4, now); bass.frequency.exponentialRampToValueAtTime(49.0, now + 4.2);
+  bg.gain.setValueAtTime(0.001, now); bg.gain.linearRampToValueAtTime(0.14, now + 0.5); bg.gain.exponentialRampToValueAtTime(0.001, now + 4.5);
+  bass.connect(bg); bg.connect(actx.destination); bass.start(now); bass.stop(now + 4.6);
+
+  var notes = new Array(196.0, 246.94, 293.66, 392.0);
+  for (var i = 0; i < notes.length; i++) {
+    var osc = actx.createOscillator(), g = actx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(notes.at(i), now + i * 0.25);
+    g.gain.setValueAtTime(0.001, now + i * 0.25); g.gain.linearRampToValueAtTime(0.06, now + i * 0.25 + 0.4); g.gain.exponentialRampToValueAtTime(0.001, now + 4.4);
+    osc.connect(g); g.connect(actx.destination); osc.start(now + i * 0.25); osc.stop(now + 4.5);
+  }
+}
+
+var stepIdx = 0;
+var bassLine = new Array(110, 110, 130.81, 146.83, 98, 98, 130.81, 164.81);
+var leadLine = new Array(440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 392);
+
+function startMenuMusic() {
+  stopMenuMusic();
+  if (!musicEnabled) return;
+  menuTimer = setInterval(function() {
+    if (!musicEnabled || stage !== 'MENU' || !getAudio()) return;
+    var t = actx.currentTime;
+    var bOsc = actx.createOscillator(), bGain = actx.createGain();
+    bOsc.type = 'sawtooth'; bOsc.frequency.setValueAtTime(bassLine.at(stepIdx % bassLine.length), t);
+    bGain.gain.setValueAtTime(0.08, t); bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    bOsc.connect(bGain); bGain.connect(actx.destination); bOsc.start(t); bOsc.stop(t + 0.27);
+
+    var lFreq = leadLine.at(stepIdx % leadLine.length);
+    if (lFreq > 0) {
+      var lOsc = actx.createOscillator(), lGain = actx.createGain();
+      lOsc.type = 'triangle'; lOsc.frequency.setValueAtTime(lFreq, t);
+      lGain.gain.setValueAtTime(0.055, t); lGain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      lOsc.connect(lGain); lGain.connect(actx.destination); lOsc.start(t); lOsc.stop(t + 0.25);
+    }
+    stepIdx++;
+  }, 280);
+}
+
+function stopMenuMusic() { if (menuTimer) { clearInterval(menuTimer); menuTimer = null; } }
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  document.getElementById('musicBtn').textContent = musicEnabled ? 'Вкл 🔊' : 'Выкл 🔇';
+  if (!musicEnabled) stopMenuMusic();
+  else if (stage === 'MENU') startMenuMusic();
+}
+
+function unlockAudio() {
+  if (!musicEnabled) return;
+  getAudio();
+  if (stage === 'INTRO') playIntroMusic();
+  else if (stage === 'MENU' && !menuTimer) startMenuMusic();
+}
+window.addEventListener('pointerdown', unlockAudio);
+window.addEventListener('keydown', unlockAudio);
+
 setTimeout(function() {
   var intro = document.getElementById('intro');
   intro.style.opacity = '0';
   setTimeout(function() {
     intro.style.display = 'none';
     document.getElementById('menu').style.display = 'flex';
+    stage = 'MENU';
+    startMenuMusic();
   }, 800);
 }, 5000);
 
@@ -117,84 +156,17 @@ function closeSet() { document.getElementById('setModal').style.display = 'none'
 
 var playing = false;
 function startGame() {
+  stopMenuMusic(); stage = 'PLAY';
   document.getElementById('btnCont').classList.remove('off');
   document.getElementById('menu').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
   playing = true;
 }
 function backToMenu() {
-  playing = false;
+  playing = false; stage = 'MENU';
   document.getElementById('hud').style.display = 'none';
   document.getElementById('menu').style.display = 'flex';
+  startMenuMusic();
 }
 
-// 2. Управление WASD (и ЦФЫВ), стрелками и экранными кнопками
 var keys = { l: false, r: false, g: false, b: false, n: false };
-var btnMap = { l: 'bL', r: 'bR', g: 'bG', b: 'bB', n: 'bnitro' };
-
-function setKey(k, state) {
-  keys[k] = state;
-  var el = document.getElementById(btnMap[k]);
-  if (el) {
-    if (state) el.classList.add('on');
-    else el.classList.remove('on');
-  }
-}
-
-function bind(id, k) {
-  var el = document.getElementById(id);
-  el.ontouchstart = el.onmousedown = function(e) { e.preventDefault(); setKey(k, true); };
-  el.ontouchend = el.onmouseup = el.onmouseleave = function(e) { e.preventDefault(); setKey(k, false); };
-}
-bind('bL', 'l'); bind('bR', 'r'); bind('bG', 'g'); bind('bB', 'b'); bind('bnitro', 'n');
-
-function handleKeyboard(e, state) {
-  var code = e.code;
-  var k = (e.key || '').toLowerCase();
-  if (code === 'KeyA' || code === 'ArrowLeft' || k === 'a' || k === 'ф') setKey('l', state);
-  if (code === 'KeyD' || code === 'ArrowRight' || k === 'd' || k === 'в') setKey('r', state);
-  if (code === 'KeyW' || code === 'ArrowUp' || k === 'w' || k === 'ц') setKey('g', state);
-  if (code === 'KeyS' || code === 'ArrowDown' || k === 's' || k === 'ы') setKey('b', state);
-  if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'Space') setKey('n', state);
-}
-window.addEventListener('keydown', function(e) { handleKeyboard(e, true); });
-window.addEventListener('keyup', function(e) { handleKeyboard(e, false); });
-
-// 3. Свободный поворот камеры пальцем / мышью по экрану на 360 градусов
-var camYawOffset = 0, camPitchOffset = 0.28;
-var dragging = false, lastX = 0, lastY = 0;
-var worldCanvas = document.getElementById('world');
-
-worldCanvas.addEventListener('touchstart', function(e) {
-  if (e.touches.length === 1) { dragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
-}, { passive: true });
-worldCanvas.addEventListener('touchmove', function(e) {
-  if (!dragging || e.touches.length !== 1) return;
-  camYawOffset -= (e.touches[0].clientX - lastX) * 0.007;
-  camPitchOffset = Math.max(0.08, Math.min(1.1, camPitchOffset + (e.touches[0].clientY - lastY) * 0.005));
-  lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-}, { passive: true });
-worldCanvas.addEventListener('touchend', function() { dragging = false; });
-
-worldCanvas.onmousedown = function(e) { dragging = true; lastX = e.clientX; lastY = e.clientY; };
-window.onmousemove = function(e) {
-  if (!dragging) return;
-  camYawOffset -= (e.clientX - lastX) * 0.006;
-  camPitchOffset = Math.max(0.08, Math.min(1.1, camPitchOffset + (e.clientY - lastY) * 0.004));
-  lastX = e.clientX; lastY = e.clientY;
-};
-window.onmouseup = function() { dragging = false; };
-
-// 4. Загрузка Three.js и построение большого 3D-города с NPC
-function start3D() {
-  var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x87cefa);
-  scene.fog = new THREE.FogExp2(0x9bd4ff, 0.0018);
-
-  var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 750);
-  var renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.05));
-  var sun = new THREE.DirectionalLight(0xfff4e0, 1.1);
