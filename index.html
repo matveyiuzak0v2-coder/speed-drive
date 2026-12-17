@@ -8,14 +8,12 @@
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Arial Black',Arial,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
 
-/* ЗАСТАВКА Dexi Games ПОВЕРХ МЕНЮ И 3D-МИРА */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 1.2s ease, opacity 1s ease;pointer-events:none}
 #intro.transparent-bg{background:rgba(0,0,0,0)}
 .dexi{font-size:clamp(44px,11vw,105px);font-weight:900;background:linear-gradient(90deg,#ff2a5f,#ff9900,#a855f7,#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,0.85));animation:zoom 8s ease forwards}
 .snd-hint{position:absolute;bottom:24px;color:rgba(255,255,255,0.65);font-family:Arial,sans-serif;font-size:13px;transition:opacity 0.5s}
 @keyframes zoom{0%{transform:scale(0.8);opacity:0}15%{transform:scale(1);opacity:1}85%{transform:scale(1.08);opacity:1}100%{transform:scale(1.15);opacity:0}}
 
-/* ГЛАВНОЕ МЕНЮ */
 #menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,0.28);backdrop-filter:blur(2px);opacity:0;transition:opacity 1s ease}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
@@ -27,7 +25,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .mbtn.off{background:#87cedc;color:#293840;box-shadow:0 4px 0 #5e9aa6}
 .note{text-align:center;color:#fff;text-shadow:0 2px 6px #000;font-family:Arial,sans-serif;font-weight:800;font-size:clamp(13px,1.8vw,18px)}
 
-/* ОКНО НАСТРОЕК */
 #setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,0.85);display:none;align-items:center;justify-content:center;padding:20px}
 .card{background:#0f2544;border:3px solid #00c4ff;border-radius:16px;padding:24px;width:100%;max-width:400px;color:#fff;text-align:center}
 .card h2{color:#00c4ff;margin-bottom:16px}
@@ -35,7 +32,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .row select,.row button,.cbtn{background:#00b4ff;color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:900;cursor:pointer}
 .cbtn{width:100%;font-size:18px;margin-top:8px}
 
-/* ИГРОВОЙ HUD */
 #hud{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
 #mmap{position:absolute;top:16px;left:16px;width:140px;height:125px;border-radius:24px;border:4px solid #1e232a;background:#9aa2ab;overflow:hidden;pointer-events:auto}
 #spd{position:absolute;top:148px;left:22px;background:rgba(15,18,24,0.8);color:#fff;padding:4px 10px;border-radius:8px;font-family:Arial,sans-serif;font-size:12px;font-weight:800}
@@ -86,13 +82,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 </div>
 
 <script>
-// 1. ТАЙМЕР ЗАСТАВКИ И МЕНЮ (СНАЧАЛА МЕНЮ -> ЧЕРЕЗ 4 СЕКУНДЫ УБИРАЕТСЯ DEXI GAMES)
+// 1. ТАЙМЕР ЗАСТАВКИ И МЕНЮ (МЕНЮ ПОЯВЛЯЕТСЯ, DEXI GAMES ИСЧЕЗАЕТ ЧЕРЕЗ 4 СЕК ПОСЛЕ МЕНЮ)
 var stage = 'INTRO';
 setTimeout(function() {
   var intro = document.getElementById('intro');
   var menu = document.getElementById('menu');
   var hint = document.getElementById('sndHint');
-  // Появляется меню и открывается 3D-город, а надпись Dexi Games остаётся поверх
   intro.classList.add('transparent-bg');
   if (hint) hint.style.opacity = '0';
   menu.style.display = 'flex';
@@ -100,7 +95,6 @@ setTimeout(function() {
   stage = 'MENU';
   startMenuMusic();
 
-  // Ровно через 4 секунды после появления меню убираем надпись Dexi Games
   setTimeout(function() {
     intro.style.opacity = '0';
     setTimeout(function() { intro.style.display = 'none'; }, 1000);
@@ -123,17 +117,17 @@ function playIntroMusic() {
   bass.type = 'sawtooth'; bass.frequency.setValueAtTime(65.4, now); bass.frequency.exponentialRampToValueAtTime(49.0, now + 4.2);
   bg.gain.setValueAtTime(0.001, now); bg.gain.linearRampToValueAtTime(0.14, now + 0.5); bg.gain.exponentialRampToValueAtTime(0.001, now + 4.5);
   bass.connect(bg); bg.connect(actx.destination); bass.start(now); bass.stop(now + 4.6);
-  var notes = new Array(196.0, 246.94, 293.66, 392.0);
+  var notes = [196.0, 246.94, 293.66, 392.0];
   for (var i = 0; i < notes.length; i++) {
     var osc = actx.createOscillator(), g = actx.createGain();
-    osc.type = 'triangle'; osc.frequency.setValueAtTime(notes.at(i), now + i * 0.25);
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(notes[i], now + i * 0.25);
     g.gain.setValueAtTime(0.001, now + i * 0.25); g.gain.linearRampToValueAtTime(0.06, now + i * 0.25 + 0.4); g.gain.exponentialRampToValueAtTime(0.001, now + 4.4);
     osc.connect(g); g.connect(actx.destination); osc.start(now + i * 0.25); osc.stop(now + 4.5);
   }
 }
 var stepIdx = 0;
-var bassLine = new Array(110, 110, 130.81, 146.83, 98, 98, 130.81, 164.81);
-var leadLine = new Array(440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 392);
+var bassLine = [110, 110, 130.81, 146.83, 98, 98, 130.81, 164.81];
+var leadLine = [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 392];
 function startMenuMusic() {
   stopMenuMusic();
   if (!musicEnabled) return;
@@ -141,10 +135,10 @@ function startMenuMusic() {
     if (!musicEnabled || stage !== 'MENU' || !getAudio()) return;
     var t = actx.currentTime;
     var bOsc = actx.createOscillator(), bGain = actx.createGain();
-    bOsc.type = 'sawtooth'; bOsc.frequency.setValueAtTime(bassLine.at(stepIdx % bassLine.length), t);
+    bOsc.type = 'sawtooth'; bOsc.frequency.setValueAtTime(bassLine[stepIdx % bassLine.length], t);
     bGain.gain.setValueAtTime(0.08, t); bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
     bOsc.connect(bGain); bGain.connect(actx.destination); bOsc.start(t); bOsc.stop(t + 0.27);
-    var lFreq = leadLine.at(stepIdx % leadLine.length);
+    var lFreq = leadLine[stepIdx % leadLine.length];
     if (lFreq > 0) {
       var lOsc = actx.createOscillator(), lGain = actx.createGain();
       lOsc.type = 'triangle'; lOsc.frequency.setValueAtTime(lFreq, t);
@@ -165,7 +159,9 @@ function unlockAudio() {
   if (!musicEnabled) return;
   getAudio();
   if (stage === 'INTRO') playIntroMusic();
-```html
-</script>
-</body>
-</html>
+  else if (stage === 'MENU' && !menuTimer) startMenuMusic();
+}
+window.addEventListener('pointerdown', unlockAudio);
+window.addEventListener('keydown', unlockAudio);
+
+function openSet() { document.getElementById('setModal').style.display = 'flex'; }
