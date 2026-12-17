@@ -101,7 +101,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
   </div>
 </div>
 
-<script src="https://cloudflare.com"></script>
 <script>
 // 1. Заставка Dexi Games 5 секунд -> Меню
 setTimeout(function() {
@@ -129,31 +128,39 @@ function backToMenu() {
   document.getElementById('menu').style.display = 'flex';
 }
 
-// 2. Управление кнопками и клавиатурой
+// 2. Управление WASD (и ЦФЫВ), стрелками и экранными кнопками
 var keys = { l: false, r: false, g: false, b: false, n: false };
+var btnMap = { l: 'bL', r: 'bR', g: 'bG', b: 'bB', n: 'bnitro' };
+
+function setKey(k, state) {
+  keys[k] = state;
+  var el = document.getElementById(btnMap[k]);
+  if (el) {
+    if (state) el.classList.add('on');
+    else el.classList.remove('on');
+  }
+}
+
 function bind(id, k) {
   var el = document.getElementById(id);
-  el.ontouchstart = el.onmousedown = function(e) { e.preventDefault(); keys[k] = true; el.classList.add('on'); };
-  el.ontouchend = el.onmouseup = el.onmouseleave = function(e) { e.preventDefault(); keys[k] = false; el.classList.remove('on'); };
+  el.ontouchstart = el.onmousedown = function(e) { e.preventDefault(); setKey(k, true); };
+  el.ontouchend = el.onmouseup = el.onmouseleave = function(e) { e.preventDefault(); setKey(k, false); };
 }
 bind('bL', 'l'); bind('bR', 'r'); bind('bG', 'g'); bind('bB', 'b'); bind('bnitro', 'n');
 
-window.onkeydown = function(e) {
-  if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.l = true;
-  if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.r = true;
-  if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.g = true;
-  if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.b = true;
-  if (e.code === 'ShiftLeft' || e.code === 'Space') keys.n = true;
-};
-window.onkeyup = function(e) {
-  if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.l = false;
-  if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.r = false;
-  if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.g = false;
-  if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.b = false;
-  if (e.code === 'ShiftLeft' || e.code === 'Space') keys.n = false;
-};
+function handleKeyboard(e, state) {
+  var code = e.code;
+  var k = (e.key || '').toLowerCase();
+  if (code === 'KeyA' || code === 'ArrowLeft' || k === 'a' || k === 'ф') setKey('l', state);
+  if (code === 'KeyD' || code === 'ArrowRight' || k === 'd' || k === 'в') setKey('r', state);
+  if (code === 'KeyW' || code === 'ArrowUp' || k === 'w' || k === 'ц') setKey('g', state);
+  if (code === 'KeyS' || code === 'ArrowDown' || k === 's' || k === 'ы') setKey('b', state);
+  if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'Space') setKey('n', state);
+}
+window.addEventListener('keydown', function(e) { handleKeyboard(e, true); });
+window.addEventListener('keyup', function(e) { handleKeyboard(e, false); });
 
-// 3. Свободный поворот камеры пальцем / мышью по экрану
+// 3. Свободный поворот камеры пальцем / мышью по экрану на 360 градусов
 var camYawOffset = 0, camPitchOffset = 0.28;
 var dragging = false, lastX = 0, lastY = 0;
 var worldCanvas = document.getElementById('world');
@@ -178,20 +185,16 @@ window.onmousemove = function(e) {
 };
 window.onmouseup = function() { dragging = false; };
 
-// 4. Большой 3D-город, машины и живые NPC
-var scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87cefa);
-scene.fog = new THREE.FogExp2(0x9bd4ff, 0.0018);
+// 4. Загрузка Three.js и построение большого 3D-города с NPC
+function start3D() {
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87cefa);
+  scene.fog = new THREE.FogExp2(0x9bd4ff, 0.0018);
 
-var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 750);
-var renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 750);
+  var renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.05));
-var sun = new THREE.DirectionalLight(0xfff4e0, 1.1);
-sun.position.set(150, 250, 120);
-scene.add(sun);
-
-// Асфальт большого города
-var ground = new THREE.Mesh(new THREE.PlaneGeometry(2200, 2200), new THREE.MeshStandardMaterial({ color: 0x2b2f36 }));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.05));
+  var sun = new THREE.DirectionalLight(0xfff4e0, 1.1);
