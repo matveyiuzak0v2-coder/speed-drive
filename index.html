@@ -7,40 +7,36 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Arial Black',Arial,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
-
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 1.2s ease, opacity 1s ease;pointer-events:none}
-#intro.transparent-bg{background:rgba(0,0,0,0)}
-.dexi{font-size:clamp(44px,11vw,105px);font-weight:900;background:linear-gradient(90deg,#ff2a5f,#ff9900,#a855f7,#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,0.85));animation:zoom 8s ease forwards}
-.snd-hint{position:absolute;bottom:24px;color:rgba(255,255,255,0.65);font-family:Arial,sans-serif;font-size:13px;transition:opacity 0.5s}
-@keyframes zoom{0%{transform:scale(0.8);opacity:0}15%{transform:scale(1);opacity:1}85%{transform:scale(1.08);opacity:1}100%{transform:scale(1.15);opacity:0}}
-
-#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,0.28);backdrop-filter:blur(2px);opacity:0;transition:opacity 1s ease}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 1.2s,opacity 1s;pointer-events:none}
+#intro.nobg{background:transparent}
+.dexi{font-size:clamp(44px,11vw,105px);font-weight:900;color:#ff1e27;text-shadow:0 0 28px rgba(255,30,39,.95),0 4px 16px #000;animation:zm 8s ease forwards}
+.hint{position:absolute;bottom:24px;color:rgba(255,255,255,.65);font-family:Arial,sans-serif;font-size:13px}
+@keyframes zm{0%{transform:scale(.8);opacity:0}15%{transform:scale(1);opacity:1}85%{transform:scale(1.08);opacity:1}100%{transform:scale(1.15);opacity:0}}
+#menu{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;justify-content:space-between;padding:24px 32px;background:rgba(15,45,95,.28);backdrop-filter:blur(2px);opacity:0;transition:opacity 1s}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
-.logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:0.95}
+.logo{background:#00c4ff;padding:12px 24px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.logo div{font-size:clamp(30px,5vw,50px);color:#16181d;line-height:.95}
 .ver{font-size:clamp(22px,3vw,30px);color:#fff;text-shadow:2px 2px 6px #000}
 .btns{display:flex;justify-content:center;gap:clamp(14px,3.5vw,40px);flex-wrap:wrap;margin:auto 0}
 .mbtn{background:#00b4ff;color:#111;border:none;padding:16px 26px;font-size:clamp(16px,2.2vw,22px);font-weight:900;cursor:pointer;min-width:200px;box-shadow:0 6px 0 #0077b6}
 .mbtn:active{transform:translateY(4px)}
 .mbtn.off{background:#87cedc;color:#293840;box-shadow:0 4px 0 #5e9aa6}
 .note{text-align:center;color:#fff;text-shadow:0 2px 6px #000;font-family:Arial,sans-serif;font-weight:800;font-size:clamp(13px,1.8vw,18px)}
-
-#setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,0.85);display:none;align-items:center;justify-content:center;padding:20px}
+#setModal{position:fixed;inset:0;z-index:95;background:rgba(5,15,30,.85);display:none;align-items:center;justify-content:center;padding:20px}
 .card{background:#0f2544;border:3px solid #00c4ff;border-radius:16px;padding:24px;width:100%;max-width:400px;color:#fff;text-align:center}
 .card h2{color:#00c4ff;margin-bottom:16px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:Arial,sans-serif}
 .row select,.row button,.cbtn{background:#00b4ff;color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:900;cursor:pointer}
 .cbtn{width:100%;font-size:18px;margin-top:8px}
-
 #hud{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
 #mmap{position:absolute;top:16px;left:16px;width:140px;height:125px;border-radius:24px;border:4px solid #1e232a;background:#9aa2ab;overflow:hidden;pointer-events:auto}
-#spd{position:absolute;top:148px;left:22px;background:rgba(15,18,24,0.8);color:#fff;padding:4px 10px;border-radius:8px;font-family:Arial,sans-serif;font-size:12px;font-weight:800}
-#pbtn{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:16px;background:rgba(28,10,12,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:20px;font-weight:900;pointer-events:auto;cursor:pointer}
+#spd{position:absolute;top:148px;left:22px;background:rgba(15,18,24,.8);color:#fff;padding:4px 10px;border-radius:8px;font-family:Arial,sans-serif;font-size:12px;font-weight:800}
+#pbtn{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:16px;background:rgba(28,10,12,.85);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:20px;font-weight:900;pointer-events:auto;cursor:pointer}
 .leftc{position:absolute;bottom:22px;left:22px;display:flex;gap:14px;pointer-events:auto}
 .rightc{position:absolute;bottom:22px;right:22px;display:flex;align-items:flex-end;gap:14px;pointer-events:auto}
 .pedals{display:flex;flex-direction:column;gap:12px}
-.bctrl{width:74px;height:74px;border-radius:20px;background:rgba(38,12,14,0.85);border:2px solid rgba(255,255,255,0.25);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.bctrl.on{background:#00b4ff;transform:scale(0.92)}
+.bctrl{width:74px;height:74px;border-radius:20px;background:rgba(38,12,14,.85);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bctrl.on{background:#00b4ff;transform:scale(.92)}
 #bnitro{width:auto;height:54px;padding:0 18px;font-size:17px;font-family:Arial,sans-serif;margin-bottom:78px}
 #bnitro.on{background:linear-gradient(135deg,#ff5500,#ffaa00)}
 #world{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none}
@@ -48,12 +44,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 </head>
 <body>
 <canvas id="world"></canvas>
-
-<div id="intro">
-  <div class="dexi">Dexi Games</div>
-  <div class="snd-hint" id="sndHint">Нажми на экран для звука 🔊</div>
-</div>
-
+<div id="intro"><div class="dexi">Dexi Games</div><div class="hint" id="hint">Нажми на экран для звука 🔊</div></div>
 <div id="menu">
   <div class="top"><div class="logo"><div>🛞 Speed</div><div>🏁 Drive</div></div><div class="ver">V1.0</div></div>
   <div class="btns">
@@ -63,105 +54,81 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
   </div>
   <div class="note">Игра новая могут не работать некоторые вещи<br>Подождите обновления<br>В них все исправят</div>
 </div>
-
-<div id="setModal">
-  <div class="card">
-    <h2>Настройки</h2>
-    <div class="row"><span>Машина:</span><select id="carColor"><option value="0">Lamborghini (Жёлтая)</option><option value="1">Tesla (Серая)</option><option value="2">Kia Sportage 3</option><option value="3">Bugatti (Синяя)</option><option value="4">Lada (Белая)</option></select></div>
-    <div class="row"><span>Музыка:</span><button id="musicBtn" onclick="toggleMusic()">Вкл 🔊</button></div>
-    <button class="cbtn" onclick="closeSet()">Готово</button>
-  </div>
-</div>
-
+<div id="setModal"><div class="card"><h2>Настройки</h2>
+  <div class="row"><span>Машина:</span><select id="carColor"><option value="0">Lamborghini (Жёлтая)</option><option value="1">Tesla (Серая)</option><option value="2">Kia Sportage 3</option><option value="3">Bugatti (Синяя)</option><option value="4">Lada (Белая)</option></select></div>
+  <div class="row"><span>Музыка:</span><button id="musicBtn" onclick="toggleMusic()">Вкл 🔊</button></div>
+  <button class="cbtn" onclick="closeSet()">Готово</button>
+</div></div>
 <div id="hud">
   <div id="mmap"><canvas id="mcv" width="140" height="125"></canvas></div>
-  <div id="spd">0 км/ч</div>
-  <button id="pbtn" onclick="backToMenu()">||</button>
+  <div id="spd">0 км/ч</div><button id="pbtn" onclick="backToMenu()">||</button>
   <div class="leftc"><div class="bctrl" id="bL">&lt;</div><div class="bctrl" id="bR">&gt;</div></div>
   <div class="rightc"><div class="bctrl" id="bnitro">Нитро 🔥</div><div class="pedals"><div class="bctrl" id="bG">^</div><div class="bctrl" id="bB">v</div></div></div>
 </div>
-
 <script>
-// 1. ТАЙМЕР ЗАСТАВКИ И МЕНЮ (МЕНЮ ПОЯВЛЯЕТСЯ, DEXI GAMES ИСЧЕЗАЕТ ЧЕРЕЗ 4 СЕК ПОСЛЕ МЕНЮ)
-var stage = 'INTRO';
-setTimeout(function() {
-  var intro = document.getElementById('intro');
-  var menu = document.getElementById('menu');
-  var hint = document.getElementById('sndHint');
-  intro.classList.add('transparent-bg');
-  if (hint) hint.style.opacity = '0';
-  menu.style.display = 'flex';
-  setTimeout(function() { menu.style.opacity = '1'; }, 50);
-  stage = 'MENU';
-  startMenuMusic();
+const $ = id => document.getElementById(id);
+let stage = 'INTRO', playing = false, actx = null, musOn = true, introMus = false, mTimer = null, step = 0;
 
-  setTimeout(function() {
-    intro.style.opacity = '0';
-    setTimeout(function() { intro.style.display = 'none'; }, 1000);
-  }, 4000);
+setTimeout(() => {
+  $('intro').classList.add('nobg');
+  $('hint').style.display = 'none';
+  $('menu').style.display = 'flex';
+  setTimeout(() => $('menu').style.opacity = '1', 50);
+  stage = 'MENU'; startMenuMus();
+  setTimeout(() => { $('intro').style.opacity = '0'; setTimeout(() => $('intro').style.display = 'none', 1000); }, 4000);
 }, 3000);
 
-// 2. МУЗЫКА
-var actx = null, musicEnabled = true, introPlayed = false, menuTimer = null;
-function getAudio() {
-  if (!musicEnabled) return null;
-  if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+function getAud() {
+  if (!musOn) return null;
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
   if (actx && actx.state === 'suspended') actx.resume();
   return actx;
 }
-function playIntroMusic() {
-  if (introPlayed || !getAudio()) return;
-  introPlayed = true;
-  var now = actx.currentTime;
-  var bass = actx.createOscillator(), bg = actx.createGain();
-  bass.type = 'sawtooth'; bass.frequency.setValueAtTime(65.4, now); bass.frequency.exponentialRampToValueAtTime(49.0, now + 4.2);
-  bg.gain.setValueAtTime(0.001, now); bg.gain.linearRampToValueAtTime(0.14, now + 0.5); bg.gain.exponentialRampToValueAtTime(0.001, now + 4.5);
-  bass.connect(bg); bg.connect(actx.destination); bass.start(now); bass.stop(now + 4.6);
-  var notes = [196.0, 246.94, 293.66, 392.0];
-  for (var i = 0; i < notes.length; i++) {
-    var osc = actx.createOscillator(), g = actx.createGain();
-    osc.type = 'triangle'; osc.frequency.setValueAtTime(notes[i], now + i * 0.25);
-    g.gain.setValueAtTime(0.001, now + i * 0.25); g.gain.linearRampToValueAtTime(0.06, now + i * 0.25 + 0.4); g.gain.exponentialRampToValueAtTime(0.001, now + 4.4);
-    osc.connect(g); g.connect(actx.destination); osc.start(now + i * 0.25); osc.stop(now + 4.5);
-  }
+function playIntroMus() {
+  if (introMus || !getAud()) return; introMus = true;
+  const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(65.4, t); o.frequency.exponentialRampToValueAtTime(49, t + 4.2);
+  g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.5); g.gain.exponentialRampToValueAtTime(0.001, t + 4.5);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 4.6);
 }
-var stepIdx = 0;
-var bassLine = [110, 110, 130.81, 146.83, 98, 98, 130.81, 164.81];
-var leadLine = [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 392];
-function startMenuMusic() {
-  stopMenuMusic();
-  if (!musicEnabled) return;
-  menuTimer = setInterval(function() {
-    if (!musicEnabled || stage !== 'MENU' || !getAudio()) return;
-    var t = actx.currentTime;
-    var bOsc = actx.createOscillator(), bGain = actx.createGain();
-    bOsc.type = 'sawtooth'; bOsc.frequency.setValueAtTime(bassLine[stepIdx % bassLine.length], t);
-    bGain.gain.setValueAtTime(0.08, t); bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
-    bOsc.connect(bGain); bGain.connect(actx.destination); bOsc.start(t); bOsc.stop(t + 0.27);
-    var lFreq = leadLine[stepIdx % leadLine.length];
-    if (lFreq > 0) {
-      var lOsc = actx.createOscillator(), lGain = actx.createGain();
-      lOsc.type = 'triangle'; lOsc.frequency.setValueAtTime(lFreq, t);
-      lGain.gain.setValueAtTime(0.055, t); lGain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-      lOsc.connect(lGain); lGain.connect(actx.destination); lOsc.start(t); lOsc.stop(t + 0.25);
+const bLine = [110,110,130.8,146.8,98,98,130.8,164.8], lLine = [440,0,523.2,587.3,659.2,587.3,523.2,392];
+function startMenuMus() {
+  stopMenuMus(); if (!musOn) return;
+  mTimer = setInterval(() => {
+    if (!musOn || stage !== 'MENU' || !getAud()) return;
+    const t = actx.currentTime, bo = actx.createOscillator(), bg = actx.createGain();
+    bo.type = 'sawtooth'; bo.frequency.setValueAtTime(bLine[step % 8], t);
+    bg.gain.setValueAtTime(0.08, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    bo.connect(bg); bg.connect(actx.destination); bo.start(t); bo.stop(t + 0.27);
+    const lf = lLine[step % 8];
+    if (lf > 0) {
+      const lo = actx.createOscillator(), lg = actx.createGain();
+      lo.type = 'triangle'; lo.frequency.setValueAtTime(lf, t);
+      lg.gain.setValueAtTime(0.055, t); lg.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      lo.connect(lg); lg.connect(actx.destination); lo.start(t); lo.stop(t + 0.25);
     }
-    stepIdx++;
+    step++;
   }, 280);
 }
-function stopMenuMusic() { if (menuTimer) { clearInterval(menuTimer); menuTimer = null; } }
-function toggleMusic() {
-  musicEnabled = !musicEnabled;
-  document.getElementById('musicBtn').textContent = musicEnabled ? 'Вкл 🔊' : 'Выкл 🔇';
-  if (!musicEnabled) stopMenuMusic();
-  else if (stage === 'MENU') startMenuMusic();
-}
-function unlockAudio() {
-  if (!musicEnabled) return;
-  getAudio();
-  if (stage === 'INTRO') playIntroMusic();
-  else if (stage === 'MENU' && !menuTimer) startMenuMusic();
-}
-window.addEventListener('pointerdown', unlockAudio);
-window.addEventListener('keydown', unlockAudio);
+function stopMenuMus() { if (mTimer) { clearInterval(mTimer); mTimer = null; } }
+function toggleMusic() { musOn = !musOn; $('musicBtn').textContent = musOn ? 'Вкл 🔊' : 'Выкл 🔇'; if (!musOn) stopMenuMus(); else if (stage === 'MENU') startMenuMus(); }
+function unlock() { if (!musOn) return; getAud(); if (stage === 'INTRO') playIntroMus(); else if (stage === 'MENU' && !mTimer) startMenuMus(); }
+window.addEventListener('pointerdown', unlock); window.addEventListener('keydown', unlock);
 
-function openSet() { document.getElementById('setModal').style.display = 'flex'; }
+function openSet() { $('setModal').style.display = 'flex'; }
+function closeSet() { $('setModal').style.display = 'none'; }
+function startGame() { stopMenuMus(); stage = 'PLAY'; $('intro').style.display = 'none'; $('btnCont').classList.remove('off'); $('menu').style.display = 'none'; $('hud').style.display = 'block'; playing = true; }
+function backToMenu() { playing = false; stage = 'MENU'; $('hud').style.display = 'none'; $('menu').style.display = 'flex'; startMenuMus(); }
+
+const keys = {l:false,r:false,g:false,b:false,n:false}, bMap = {l:'bL',r:'bR',g:'bG',b:'bB',n:'bnitro'};
+function setK(k, s) { keys[k] = s; const el = $(bMap[k]); if (el) s ? el.classList.add('on') : el.classList.remove('on'); }
+function bind(id, k) { const el = $(id); el.ontouchstart = el.onmousedown = e => { e.preventDefault(); setK(k, true); }; el.ontouchend = el.onmouseup = el.onmouseleave = e => { e.preventDefault(); setK(k, false); }; }
+bind('bL','l'); bind('bR','r'); bind('bG','g'); bind('bB','b'); bind('bnitro','n');
+function hKey(e, s) {
+  const c = e.code, k = (e.key || '').toLowerCase();
+  if (c==='KeyA'||c==='ArrowLeft'||k==='a'||k==='ф') setK('l',s);
+  if (c==='KeyD'||c==='ArrowRight'||k==='d'||k==='в') setK('r',s);
+  if (c==='KeyW'||c==='ArrowUp'||k==='w'||k==='ц') setK('g',s);
+  if (c==='KeyS'||c==='ArrowDown'||k==='s'||k==='ы') setK('b',s);
+  if (c==='ShiftLeft'||c==='ShiftRight'||c==='Space') setK('n',s);
+}
