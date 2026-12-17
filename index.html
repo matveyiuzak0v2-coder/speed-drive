@@ -48,20 +48,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 <div id="menu">
   <div class="top"><div class="logo"><div>🛞 Speed</div><div>🏁 Drive</div></div><div class="ver">V1.0</div></div>
   <div class="btns">
-    <button class="mbtn" onclick="startGame()">Начать новую игру</button>
-    <button class="mbtn off" id="btnCont" onclick="startGame()">Продолжить</button>
-    <button class="mbtn" onclick="openSet()">Настройки 🎚️</button>
+    <button class="mbtn" id="btnNew">Начать новую игру</button>
+    <button class="mbtn off" id="btnCont">Продолжить</button>
+    <button class="mbtn" id="btnSet">Настройки 🎚️</button>
   </div>
   <div class="note">Игра новая могут не работать некоторые вещи<br>Подождите обновления<br>В них все исправят</div>
 </div>
 <div id="setModal"><div class="card"><h2>Настройки</h2>
   <div class="row"><span>Машина:</span><select id="carColor"><option value="0">Lamborghini (Жёлтая)</option><option value="1">Tesla (Серая)</option><option value="2">Kia Sportage 3</option><option value="3">Bugatti (Синяя)</option><option value="4">Lada (Белая)</option></select></div>
-  <div class="row"><span>Музыка:</span><button id="musicBtn" onclick="toggleMusic()">Вкл 🔊</button></div>
-  <button class="cbtn" onclick="closeSet()">Готово</button>
+  <div class="row"><span>Музыка:</span><button id="musicBtn">Вкл 🔊</button></div>
+  <button class="cbtn" id="closeSet">Готово</button>
 </div></div>
 <div id="hud">
   <div id="mmap"><canvas id="mcv" width="140" height="125"></canvas></div>
-  <div id="spd">0 км/ч</div><button id="pbtn" onclick="backToMenu()">||</button>
+  <div id="spd">0 км/ч</div><button id="pbtn">||</button>
   <div class="leftc"><div class="bctrl" id="bL">&lt;</div><div class="bctrl" id="bR">&gt;</div></div>
   <div class="rightc"><div class="bctrl" id="bnitro">Нитро 🔥</div><div class="pedals"><div class="bctrl" id="bG">^</div><div class="bctrl" id="bB">v</div></div></div>
 </div>
@@ -74,8 +74,12 @@ setTimeout(() => {
   $('hint').style.display = 'none';
   $('menu').style.display = 'flex';
   setTimeout(() => $('menu').style.opacity = '1', 50);
-  stage = 'MENU'; startMenuMus();
-  setTimeout(() => { $('intro').style.opacity = '0'; setTimeout(() => $('intro').style.display = 'none', 1000); }, 4000);
+  stage = 'MENU';
+  startMenuMus();
+  setTimeout(() => {
+    $('intro').style.opacity = '0';
+    setTimeout(() => $('intro').style.display = 'none', 1000);
+  }, 4000);
 }, 3000);
 
 function getAud() {
@@ -85,22 +89,25 @@ function getAud() {
   return actx;
 }
 function playIntroMus() {
-  if (introMus || !getAud()) return; introMus = true;
+  if (introMus || !getAud()) return;
+  introMus = true;
   const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
   o.type = 'sawtooth'; o.frequency.setValueAtTime(65.4, t); o.frequency.exponentialRampToValueAtTime(49, t + 4.2);
   g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.5); g.gain.exponentialRampToValueAtTime(0.001, t + 4.5);
   o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 4.6);
 }
-const bLine = [110,110,130.8,146.8,98,98,130.8,164.8], lLine = [440,0,523.2,587.3,659.2,587.3,523.2,392];
+const bLine = new Array(110, 110, 130.8, 146.8, 98, 98, 130.8, 164.8);
+const lLine = new Array(440, 0, 523.2, 587.3, 659.2, 587.3, 523.2, 392);
 function startMenuMus() {
-  stopMenuMus(); if (!musOn) return;
+  stopMenuMus();
+  if (!musOn) return;
   mTimer = setInterval(() => {
     if (!musOn || stage !== 'MENU' || !getAud()) return;
     const t = actx.currentTime, bo = actx.createOscillator(), bg = actx.createGain();
-    bo.type = 'sawtooth'; bo.frequency.setValueAtTime(bLine[step % 8], t);
+    bo.type = 'sawtooth'; bo.frequency.setValueAtTime(bLine.at(step % 8), t);
     bg.gain.setValueAtTime(0.08, t); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
     bo.connect(bg); bg.connect(actx.destination); bo.start(t); bo.stop(t + 0.27);
-    const lf = lLine[step % 8];
+    const lf = lLine.at(step % 8);
     if (lf > 0) {
       const lo = actx.createOscillator(), lg = actx.createGain();
       lo.type = 'triangle'; lo.frequency.setValueAtTime(lf, t);
@@ -111,18 +118,42 @@ function startMenuMus() {
   }, 280);
 }
 function stopMenuMus() { if (mTimer) { clearInterval(mTimer); mTimer = null; } }
-function toggleMusic() { musOn = !musOn; $('musicBtn').textContent = musOn ? 'Вкл 🔊' : 'Выкл 🔇'; if (!musOn) stopMenuMus(); else if (stage === 'MENU') startMenuMus(); }
+$('musicBtn').onclick = () => {
+  musOn = !musOn;
+  $('musicBtn').textContent = musOn ? 'Вкл 🔊' : 'Выкл 🔇';
+  if (!musOn) stopMenuMus(); else if (stage === 'MENU') startMenuMus();
+};
 function unlock() { if (!musOn) return; getAud(); if (stage === 'INTRO') playIntroMus(); else if (stage === 'MENU' && !mTimer) startMenuMus(); }
-window.addEventListener('pointerdown', unlock); window.addEventListener('keydown', unlock);
+window.addEventListener('pointerdown', unlock);
+window.addEventListener('keydown', unlock);
 
-function openSet() { $('setModal').style.display = 'flex'; }
-function closeSet() { $('setModal').style.display = 'none'; }
-function startGame() { stopMenuMus(); stage = 'PLAY'; $('intro').style.display = 'none'; $('btnCont').classList.remove('off'); $('menu').style.display = 'none'; $('hud').style.display = 'block'; playing = true; }
-function backToMenu() { playing = false; stage = 'MENU'; $('hud').style.display = 'none'; $('menu').style.display = 'flex'; startMenuMus(); }
+$('btnSet').onclick = () => $('setModal').style.display = 'flex';
+$('closeSet').onclick = () => $('setModal').style.display = 'none';
+function startGame() {
+  stopMenuMus(); stage = 'PLAY';
+  $('intro').style.display = 'none';
+  $('btnCont').classList.remove('off');
+  $('menu').style.display = 'none';
+  $('hud').style.display = 'block';
+  playing = true;
+}
+$('btnNew').onclick = startGame;
+$('btnCont').onclick = startGame;
+$('pbtn').onclick = () => {
+  playing = false; stage = 'MENU';
+  $('hud').style.display = 'none';
+  $('menu').style.display = 'flex';
+  startMenuMus();
+};
 
-const keys = {l:false,r:false,g:false,b:false,n:false}, bMap = {l:'bL',r:'bR',g:'bG',b:'bB',n:'bnitro'};
+const keys = {l:false, r:false, g:false, b:false, n:false};
+const bMap = {l:'bL', r:'bR', g:'bG', b:'bB', n:'bnitro'};
 function setK(k, s) { keys[k] = s; const el = $(bMap[k]); if (el) s ? el.classList.add('on') : el.classList.remove('on'); }
-function bind(id, k) { const el = $(id); el.ontouchstart = el.onmousedown = e => { e.preventDefault(); setK(k, true); }; el.ontouchend = el.onmouseup = el.onmouseleave = e => { e.preventDefault(); setK(k, false); }; }
+function bind(id, k) {
+  const el = $(id);
+  el.ontouchstart = el.onmousedown = e => { e.preventDefault(); setK(k, true); };
+  el.ontouchend = el.onmouseup = el.onmouseleave = e => { e.preventDefault(); setK(k, false); };
+}
 bind('bL','l'); bind('bR','r'); bind('bG','g'); bind('bB','b'); bind('bnitro','n');
 function hKey(e, s) {
   const c = e.code, k = (e.key || '').toLowerCase();
@@ -130,5 +161,3 @@ function hKey(e, s) {
   if (c==='KeyD'||c==='ArrowRight'||k==='d'||k==='в') setK('r',s);
   if (c==='KeyW'||c==='ArrowUp'||k==='w'||k==='ц') setK('g',s);
   if (c==='KeyS'||c==='ArrowDown'||k==='s'||k==='ы') setK('b',s);
-  if (c==='ShiftLeft'||c==='ShiftRight'||c==='Space') setK('n',s);
-}
